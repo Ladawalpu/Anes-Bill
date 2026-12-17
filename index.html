@@ -587,7 +587,9 @@ function newDraft(){
   return {id:"", date:today(), room:settings.room||ROOMS[0], caseNo:"", hn:"", pname:"", anesType:"", start:"", end:"", note:"", doctor:"", tpl:"", tplIds:[], qty:{}, autoIds:[], manual:{}, parentId:""};
 }
 S.draft = Object.assign(newDraft(), lsGet("ab_draft", {}));
-if (!S.draft.id){ S.draft.date = today(); if (!S.draft.parentId) S.draft.doctor = ""; }   /* เปิดแอป: วันที่ = วันนี้ และ Dr.Anes เริ่มที่ "เลือก Dr.Anes" (ยกเว้นกำลังแก้ไขเคสเดิม/ส่งรายการเพิ่ม) */
+if (!S.draft.id){ S.draft.date = today();
+  const d0=S.draft, started = d0.hn||d0.pname||d0.caseNo||d0.start||d0.end||d0.anesType||d0.tpl||d0.note||Object.values(d0.qty||{}).some(q=>q>0);
+  if (!d0.parentId && !started) d0.doctor = ""; }   /* ล้าง Dr.Anes เฉพาะฟอร์มว่าง: ถ้ามีข้อมูลค้างไว้ยังไม่ได้ส่ง เก็บ Dr.Anes ไว้ */   /* เปิดแอป: วันที่ = วันนี้ และ Dr.Anes เริ่มที่ "เลือก Dr.Anes" (ยกเว้นกำลังแก้ไขเคสเดิม/ส่งรายการเพิ่ม) */
 
 /* ---------- tabs ---------- */
 function setTab(t){
