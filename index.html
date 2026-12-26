@@ -348,7 +348,7 @@ tfoot td{font-weight:700;background:var(--surface2)}
     </div>
     <div class="actionbar"><div class="wrap">
       <div class="ab-sum" id="abSum"></div>
-      <button class="btn primary" id="reviewBtn" type="button">ตรวจและส่ง</button>
+      <button class="btn primary" id="reviewBtn" type="button">สรุปและตรวจ</button>
     </div></div>
   </section>
 
@@ -680,7 +680,7 @@ function renderItems(){
 function renderActionBar(){
   const d=S.draft, ids=Object.keys(d.qty), n=ids.length;
   $("#abSum").innerHTML = `<b>${n}</b> รายการ · ${esc(d.room)}${d.pname?` · ${esc(d.pname)}`:""}${d.hn?` · HN <span class="mono">${esc(d.hn)}</span>`:""}`;
-  $("#reviewBtn").textContent = d.id ? "ตรวจและบันทึกการแก้ไข" : "ตรวจและส่ง";
+  $("#reviewBtn").textContent = d.id ? "ตรวจและบันทึกการแก้ไข" : "สรุปและตรวจ";
 }
 function renderSend(){ renderHead(); renderItems(); suggestCaseNo(); }
 async function suggestCaseNo(){
