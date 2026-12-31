@@ -898,8 +898,9 @@ async function loadKey(silent){
   const list=$("#kList");
   if(!silent) list.innerHTML='<div class="empty"><span class="spin"></span></div>';
   try{
-    $("#kDate").disabled = S.keyMode==="backlog";
-    const cs = S.keyMode==="backlog" ? await api("list",{backlog:true}) : await api("list",{date:$("#kDate").value});   // รอคีย์/ทั้งหมด = ตามวันที่เลือก
+    const allDays = S.keyMode==="backlog" || S.keyMode==="todo";   /* รอคีย์ + ค้างทุกวัน = ทุกวัน; ทั้งหมดของวัน = ตามวันที่เลือก */
+    $("#kDate").disabled = allDays;
+    const cs = allDays ? await api("list",{backlog:true}) : await api("list",{date:$("#kDate").value});
     S.keyCases = cs; $("#kStamp").textContent="อัปเดต "+nowHM();
     renderKey();
   }catch(e){ list.innerHTML=`<div class="empty card">${esc(e.message)}</div>`; }
@@ -1001,7 +1002,7 @@ $("#kDate").addEventListener("change",()=>{ loadKey(); }); $("#kRefresh").addEve
 async function refreshBadge(){
   try{
     const D=$("#kDate").value||today(), cs=await api("list",{backlog:true});
-    const n=cs.filter(c=>c.date===D && (c.status==="pending"||c.status==="keying")).length;   /* ตัวเลขบนแท็บ = รอคีย์ของวันที่เลือก */
+    const n=cs.filter(c=>c.status==="pending"||c.status==="keying").length;   /* ตัวเลขบนแท็บ = รอคีย์ทุกวัน (ตรงกับรายการในปุ่ม "รอคีย์") */
     const el=$("#pendN"); el.hidden=!n; el.textContent=n;
     const other=cs.filter(c=>c.date!==D).length, bc=$('#kMode .chip[data-m="backlog"]');   /* เคสค้างวันอื่น แสดงบนปุ่ม "ค้างทุกวัน" */
     if (bc) bc.innerHTML = "ค้างทุกวัน" + (other?`<span class="c warn-c">${other}</span>`:"");
